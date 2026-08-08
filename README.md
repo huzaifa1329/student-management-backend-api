@@ -54,3 +54,7 @@ http://localhost:3000
 ## Author
 
 **Muhammad Huzaifa Khan**
+
+## Development
+
+This project uses Git branching for feature development and version control.
