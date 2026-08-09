@@ -25,3 +25,9 @@ connectDB()
         console.log(err);
 
     });
+
+    app.get("/", (req, res) => {
+    res.json({
+        message: "Student Management Backend API"
+    });
+});
