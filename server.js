@@ -16,14 +16,12 @@ app.get("/", (req, res) => {
     });
 });
 
-const PORT = process.env.PORT || 3000;
-
 connectDB()
     .then(() => {
-        app.listen(PORT, () => {
-            console.log(`Server running on port ${PORT}`);
-        });
+        console.log("MongoDB connected successfully");
     })
     .catch((err) => {
-        console.log("Database connection failed:", err);
+        console.error("Database connection failed:", err);
     });
+
+module.exports = app;
