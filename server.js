@@ -18,10 +18,18 @@ app.get("/", (req, res) => {
 
 connectDB()
     .then(() => {
-        console.log("MongoDB connected successfully");
+        console.log("Database connected successfully");
+
+        if (require.main === module) {
+            app.listen(process.env.PORT || 5000, () => {
+                console.log(
+                    `Server running on port ${process.env.PORT || 5000}`
+                );
+            });
+        }
     })
     .catch((err) => {
-        console.error("Database connection failed:", err);
+        console.log("Database connection failed:", err);
     });
 
 module.exports = app;
